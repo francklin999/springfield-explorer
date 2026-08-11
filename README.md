@@ -18,6 +18,10 @@ Guia interativo do universo de Os Simpsons desenvolvido com HTML, CSS e JavaScri
 npx serve .
 ```
 
+## Publicação
+
+O workflow em `.github/workflows/deploy-pages.yml` publica automaticamente a branch `main` no GitHub Pages.
+
 ## Dados e atribuição
 
 Dados e imagens fornecidos pela [The Simpsons API](https://thesimpsonsapi.com/). A fonte declara utilizar conteúdo da The Simpsons Wiki sob CC BY-SA. Este é um projeto independente, sem vínculo com os detentores da marca.
