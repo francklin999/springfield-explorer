@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore personagens, episódios e lugares do universo de Os Simpsons.">
+  <title>Springfield Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Springfield Explorer — início">
+      <span class="brand-mark">S</span>
+      <span>Springfield<small>EXPLORER</small></span>
+    </a>
+    <button id="menu-button" class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><span class="sr-only">Abrir menu</span></button>
+    <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
+      <a href="#inicio" data-route="inicio">Início</a>
+      <a href="#personagens" data-route="personagens">Personagens</a>
+      <a href="#episodios" data-route="episodios">Episódios</a>
+      <a href="#locais" data-route="locais">Locais</a>
+      <a href="#favoritos" data-route="favoritos">Favoritos <span id="favorite-count">0</span></a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <section id="home-view" class="view home-view">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">BEM-VINDO A SPRINGFIELD</p>
+          <h1>Explore a cidade<br>mais <em>amarela</em><br>da televisão.</h1>
+          <p>Personagens, episódios e lugares reunidos em um guia interativo que funciona sem recarregar a página.</p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#personagens">Começar a explorar <span>→</span></a>
+            <button id="surprise-button" class="secondary-action" type="button">🎲 Surpreenda-me</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="donut">◌</div><div class="sign">SPRINGFIELD<br><small>Pop. 30.720</small></div>
+        </div>
+      </div>
+      <div class="stats-strip">
+        <article><strong>1.182+</strong><span>Personagens</span></article>
+        <article><strong>768+</strong><span>Episódios</span></article>
+        <article><strong>477+</strong><span>Locais</span></article>
+      </div>
+      <section class="discover-section" aria-labelledby="discover-title">
+        <div class="section-intro"><p class="eyebrow">ESCOLHA SEU DESTINO</p><h2 id="discover-title">O que vamos explorar?</h2></div>
+        <div class="portal-grid">
+          <a href="#personagens" class="portal portal-yellow"><span>01</span><div><small>CONHEÇA</small><h3>Personagens</h3><p>De Homer aos moradores mais obscuros.</p></div><b>→</b></a>
+          <a href="#episodios" class="portal portal-blue"><span>02</span><div><small>RELEMBRE</small><h3>Episódios</h3><p>Temporadas, sinopses e datas de exibição.</p></div><b>→</b></a>
+          <a href="#locais" class="portal portal-pink"><span>03</span><div><small>VISITE</small><h3>Locais</h3><p>Os pontos mais famosos de Springfield.</p></div><b>→</b></a>
+        </div>
+      </section>
+    </section>
+
+    <section id="catalog-view" class="view catalog-view" hidden>
+      <header class="catalog-header">
+        <div><p id="catalog-eyebrow" class="eyebrow"></p><h1 id="catalog-title"></h1><p id="catalog-description"></p></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Pesquisar nesta página</span><input id="search-input" type="search" placeholder="Pesquisar nesta página…" autocomplete="off"></label>
+      </header>
+      <div class="catalog-toolbar"><p id="result-summary" aria-live="polite"></p><button id="random-item" type="button">🎲 Item aleatório</button></div>
+      <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden><span>?</span><h2>Nada encontrado</h2><p>Tente pesquisar outro termo nesta página.</p></div>
+      <nav id="pagination" class="pagination" aria-label="Paginação">
+        <button id="previous-page" type="button">← Anterior</button><span id="page-indicator"></span><button id="next-page" type="button">Próxima →</button>
+      </nav>
+    </section>
+
+    <section id="favorites-view" class="view favorites-view" hidden>
+      <header class="simple-header"><p class="eyebrow">SUA COLEÇÃO</p><h1>Favoritos</h1><p>Seus personagens, episódios e locais preferidos ficam salvos neste navegador.</p></header>
+      <div id="favorites-grid" class="catalog-grid"></div>
+      <div id="favorites-empty" class="empty-state"><span>♡</span><h2>Sua coleção está vazia</h2><p>Use o coração nos cards para guardar seus favoritos.</p><a href="#personagens">Explorar personagens</a></div>
+    </section>
+  </main>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+    <button id="close-detail" class="close-detail" type="button" aria-label="Fechar detalhes">×</button>
+    <div id="detail-content"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer><span>Springfield Explorer</span><p>Projeto independente. Dados da <a href="https://thesimpsonsapi.com/" target="_blank" rel="noreferrer">The Simpsons API</a> e The Simpsons Wiki sob CC BY-SA.</p></footer>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
